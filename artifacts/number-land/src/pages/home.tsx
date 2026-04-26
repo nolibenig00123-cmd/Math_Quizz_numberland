@@ -183,20 +183,69 @@ export default function Home() {
       </section>
 
       {/* Number Heroes */}
-      <section className="bg-gradient-to-br from-secondary/15 via-background to-primary/10 rounded-3xl p-6 md:p-10 border-2 border-secondary/40 shadow-sm">
-        <div className="text-center mb-6">
-          <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary mb-2">Meet the Number Heroes</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+      <section className="relative bg-gradient-to-br from-secondary/20 via-background to-primary/10 rounded-3xl p-6 md:p-10 border-4 border-secondary/50 shadow-xl overflow-hidden">
+        {/* Decorative corner ornaments */}
+        <div className="pointer-events-none absolute -top-10 -left-10 w-40 h-40 rounded-full bg-secondary/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-10 -right-10 w-40 h-40 rounded-full bg-primary/20 blur-3xl" />
+
+        <div className="relative text-center mb-8">
+          <Badge className="mb-3 bg-secondary text-secondary-foreground border-2 border-primary/30 shadow-md uppercase tracking-widest text-xs px-3 py-1">
+            The Fellowship
+          </Badge>
+          <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary mb-3 drop-shadow-sm">
+            Meet the Number Heroes
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
             Ten brave digits guard the realms of Number Land. Wizards, knights, archers, and sages —
             each one ready to guide you on your quest.
           </p>
         </div>
-        <div className="overflow-hidden rounded-2xl">
+
+        {/* Hero lineup image with framed treatment */}
+        <div className="relative rounded-2xl bg-white/60 backdrop-blur-sm border-4 border-secondary/40 shadow-inner p-4 md:p-6 mb-8">
           <img
             src={numberHeroes}
             alt="The ten number heroes of Number Land"
-            className="w-full h-auto object-contain transition-transform duration-700 hover:scale-105"
+            className="w-full h-auto object-contain transition-transform duration-700 hover:scale-[1.02]"
           />
+        </div>
+
+        {/* Character roles */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+          {[
+            { n: "0", role: "Elf King", color: "from-emerald-400 to-emerald-600" },
+            { n: "1", role: "Wizard", color: "from-purple-400 to-purple-600" },
+            { n: "2", role: "Knight", color: "from-orange-400 to-orange-600" },
+            { n: "3", role: "Princess", color: "from-pink-400 to-pink-600" },
+            { n: "4", role: "Scholar", color: "from-blue-500 to-blue-700" },
+            { n: "5", role: "Rogue", color: "from-teal-400 to-teal-600" },
+            { n: "6", role: "Sage", color: "from-yellow-400 to-yellow-600" },
+            { n: "7", role: "Ranger", color: "from-red-400 to-red-600" },
+            { n: "8", role: "Viking", color: "from-sky-500 to-sky-700" },
+            { n: "9", role: "Druid", color: "from-green-500 to-green-700" },
+          ].map((hero) => (
+            <div
+              key={hero.n}
+              className="group relative flex items-center gap-3 rounded-xl bg-white/80 border-2 border-secondary/30 p-3 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-primary/40 transition-all duration-200 cursor-default"
+            >
+              <div
+                className={cn(
+                  "flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br text-white font-serif font-bold text-lg shadow-md ring-2 ring-white",
+                  hero.color
+                )}
+              >
+                {hero.n}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-serif font-bold text-primary text-sm leading-tight truncate">
+                  {hero.role}
+                </p>
+                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                  Hero of {hero.n}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
