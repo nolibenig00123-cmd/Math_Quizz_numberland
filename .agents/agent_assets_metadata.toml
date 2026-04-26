@@ -24,3 +24,15 @@ id = "yt5KdRZbZzPBV1y1RFbVa"
 uri = "file://artifacts/number-land/public/images/decimal-kingdom.png"
 type = "image"
 title = "Golden fantasy castle"
+
+[[generated]]
+id = "gBR2Eid7qC1FiX-rYCuZ-"
+uri = "file://artifacts/number-land/src/assets/ornamental-divider.png"
+type = "image"
+title = "gold horizontal ornamental divider"
+
+[[generated]]
+id = "Z_90AQt6PG8fbUKiCihXG"
+uri = "file://artifacts/number-land/src/assets/lost-wilderness.png"
+type = "image"
+title = "lost in wilderness map"
