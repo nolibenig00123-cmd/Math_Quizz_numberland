@@ -4,6 +4,7 @@ import batchEulerLogo from "@assets/batch-euler-logo_1777197006475.png";
 import { useGameState } from "@/lib/game-state";
 import { Flame, Compass } from "lucide-react";
 import divider from "@/assets/ornamental-divider.png";
+import { MusicPlayer } from "@/components/music-player";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
@@ -101,6 +102,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
+
+      <MusicPlayer />
     </div>
   );
 }
