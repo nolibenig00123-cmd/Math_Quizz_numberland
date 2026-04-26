@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Flame, Check, X, Lock, Unlock, Map, BookOpen, Star, Trophy, Target, Shield, Crown, Medal } from "lucide-react";
 import { cn } from "@/lib/utils";
+import heroBanner from "@assets/number-land-main_1777197134442.jpeg";
 
 // Deterministic random number generator based on date string
 function mulberry32(a: number) {
@@ -94,7 +95,7 @@ export default function Home() {
       <section className="relative overflow-hidden rounded-3xl shadow-xl">
         <div className="absolute inset-0 bg-black/20 z-10 rounded-3xl"></div>
         <img 
-          src="/images/hero-banner.png" 
+          src={heroBanner} 
           alt="Grand Quest of Number Land" 
           className="w-full h-[400px] md:h-[500px] object-cover rounded-3xl"
         />
