@@ -47,8 +47,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
             className="w-24 h-24 rounded-full shadow-md ring-2 ring-primary/30"
           />
           <div className="text-sm text-muted-foreground flex flex-col gap-2">
-            <p className="font-serif font-bold text-primary">Created by Harrah May Amson, Joenila Alvia, Jean Myrrh Alongonan, Nicole Funa, Trisha Faith Parrondo, Noli Benig Jr.</p>
-            <p className="italic">Batch Euler 2028</p>
+            <p className="font-serif font-bold text-primary">Created by:</p>
+            <ul className="flex flex-col gap-1 text-foreground">
+              <li>Harrah May Amson</li>
+              <li>Joenila Alvia</li>
+              <li>Jean Myrrh Alongonan</li>
+              <li>Nicole Funa</li>
+              <li>Trisha Faith Parrondo</li>
+              <li>Noli Benig Jr.</li>
+            </ul>
+            <p className="italic mt-2">Batch Euler 2028</p>
             <p>&copy; 2026 Number Land. All rights reserved.</p>
           </div>
         </div>
