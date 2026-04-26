@@ -1,5 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
+import batchEulerLogo from "@assets/batch-euler-logo_1777197006475.png";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
@@ -40,6 +41,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       <footer className="border-t border-border/40 bg-muted/50 py-8 text-center mt-12">
         <div className="container max-w-7xl mx-auto px-4 flex flex-col items-center gap-4">
+          <img
+            src={batchEulerLogo}
+            alt="Batch Euler 2028 emblem"
+            className="w-24 h-24 rounded-full shadow-md ring-2 ring-primary/30"
+          />
           <div className="text-sm text-muted-foreground flex flex-col gap-2">
             <p className="font-serif font-bold text-primary">Created by Harrah May Amson, Joenila Alvia, Jean Myrrh Alongonan, Nicole Funa, Trisha Faith Parrondo, Noli Benig Jr.</p>
             <p className="italic">Batch Euler 2028</p>
