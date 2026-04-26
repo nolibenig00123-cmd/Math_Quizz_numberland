@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Flame, Check, X, Lock, Unlock, Map, BookOpen, Star, Trophy, Target, Shield, Crown, Medal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import heroBanner from "@assets/number-land-main_1777197134442.jpeg";
+import numberHeroes from "@assets/ChatGPT_Image_Apr_22,_2026,_08_58_23_PM_1777197331442.png";
 
 // Deterministic random number generator based on date string
 function mulberry32(a: number) {
@@ -179,6 +180,24 @@ export default function Home() {
             </div>
           </CardContent>
         </Card>
+      </section>
+
+      {/* Number Heroes */}
+      <section className="bg-gradient-to-br from-secondary/15 via-background to-primary/10 rounded-3xl p-6 md:p-10 border-2 border-secondary/40 shadow-sm">
+        <div className="text-center mb-6">
+          <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary mb-2">Meet the Number Heroes</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            Ten brave digits guard the realms of Number Land. Wizards, knights, archers, and sages —
+            each one ready to guide you on your quest.
+          </p>
+        </div>
+        <div className="overflow-hidden rounded-2xl">
+          <img
+            src={numberHeroes}
+            alt="The ten number heroes of Number Land"
+            className="w-full h-auto object-contain transition-transform duration-700 hover:scale-105"
+          />
+        </div>
       </section>
 
       {/* Realms of Knowledge */}
