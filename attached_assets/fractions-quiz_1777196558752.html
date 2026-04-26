@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fractions Quiz - Number Land</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=MedievalSharp&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav id="main-nav">
+            <h1 class="site-title">Number Land</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#lessons">Lessons</a></li>
+                <li><a href="index.html#quiz">Quiz</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <a href="index.html#quiz" class="back-link">← Back to Quizzes</a>
+
+        <section class="quiz-container">
+            <h1>Fractions Quiz</h1>
+            <p>Answer the 5 questions below and click "Submit" to see your score.</p>
+
+            <form id="fractions-quiz-form" onsubmit="event.preventDefault(); gradeQuiz('fractions-quiz-form', ['3/5','5/6','8/15','15/8','1/3'], 'fractions-result');">
+
+                <div class="question">
+                    <p class="q-text">1. What is 2/5 + 1/5?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="3/10"> 3/10</label>
+                        <label><input type="radio" name="q1" value="3/5"> 3/5</label>
+                        <label><input type="radio" name="q1" value="2/10"> 2/10</label>
+                        <label><input type="radio" name="q1" value="1/5"> 1/5</label>
+                    </div>
+                    <div class="feedback" id="q1-fb"></div>
+                </div>
+
+                <div class="question">
+                    <p class="q-text">2. What is 1/2 + 1/3?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="2/5"> 2/5</label>
+                        <label><input type="radio" name="q2" value="5/6"> 5/6</label>
+                        <label><input type="radio" name="q2" value="1/6"> 1/6</label>
+                        <label><input type="radio" name="q2" value="2/6"> 2/6</label>
+                    </div>
+                    <div class="feedback" id="q2-fb"></div>
+                </div>
+
+                <div class="question">
+                    <p class="q-text">3. What is 2/3 × 4/5?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="6/8"> 6/8</label>
+                        <label><input type="radio" name="q3" value="8/15"> 8/15</label>
+                        <label><input type="radio" name="q3" value="2/15"> 2/15</label>
+                        <label><input type="radio" name="q3" value="4/15"> 4/15</label>
+                    </div>
+                    <div class="feedback" id="q3-fb"></div>
+                </div>
+
+                <div class="question">
+                    <p class="q-text">4. What is 3/4 ÷ 2/5?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="6/20"> 6/20</label>
+                        <label><input type="radio" name="q4" value="15/8"> 15/8</label>
+                        <label><input type="radio" name="q4" value="8/15"> 8/15</label>
+                        <label><input type="radio" name="q4" value="3/10"> 3/10</label>
+                    </div>
+                    <div class="feedback" id="q4-fb"></div>
+                </div>
+
+                <div class="question">
+                    <p class="q-text">5. Which fraction is equivalent to 3/9?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="1/3"> 1/3</label>
+                        <label><input type="radio" name="q5" value="2/3"> 2/3</label>
+                        <label><input type="radio" name="q5" value="3/6"> 3/6</label>
+                        <label><input type="radio" name="q5" value="1/9"> 1/9</label>
+                    </div>
+                    <div class="feedback" id="q5-fb"></div>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Quiz</button>
+                <div id="fractions-result" class="result"></div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <img src="batch-euler-logo.png" alt="Batch Euler 2028" class="footer-logo">
+        <div class="footer-creators">
+            <p class="creators-title">Created by</p>
+            <ul class="creators-list">
+                <li>Harrah May Amson</li>
+                <li>Joenila Alvia</li>
+                <li>Jean Myrrh Alongonan</li>
+                <li>Nicole Funa</li>
+                <li>Trisha Faith Parrondo</li>
+                <li>Noli Benig Jr.</li>
+            </ul>
+        </div>
+        <p>&copy; 2026 Number Land. All rights reserved.</p>
+    </footer>
+
+    <script src="quiz.js"></script>
+</body>
+</html>

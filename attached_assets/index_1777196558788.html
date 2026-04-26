@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduHub | Digital Content Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="light-mode">
+
+    <nav class="navbar">
+        <div class="logo">Edu<span>Hub</span></div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#lessons">Lessons</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <div class="nav-controls">
+            <button id="theme-toggle" title="Toggle Dark Mode">
+                <i class="ph ph-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Welcome to Your Digital Learning Hub</h1>
+                <p>A curated collection of lessons, creative projects, and educational resources designed for modern learners.</p>
+                <a href="#lessons" class="btn-primary">Explore Lessons</a>
+            </div>
+        </section>
+
+        <section id="lessons" class="section">
+            <header class="section-header">
+                <h2>Lesson Modules</h2>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search topics...">
+                </div>
+            </header>
+            
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-video">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">Week 1</span>
+                        <h3>Introduction to Digital Design</h3>
+                        <p>Exploring the fundamentals of visual hierarchy and color theory in modern media.</p>
+                        <a href="#" class="btn-text">View Notes <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                </div>
+                </div>
+        </section>
+
+        <section id="projects" class="section">
+            <header class="section-header">
+                <h2>Creative Outputs</h2>
+                <p>Showcasing Canva designs and interactive presentations.</p>
+            </header>
+            <div class="gallery-grid">
+                <div class="project-card">
+                    <div class="canva-container">
+                        <div class="placeholder-img">Canva Design Preview</div>
+                    </div>
+                    <div class="project-info">
+                        <h4>Visual Infographic</h4>
+                        <button class="btn-secondary">Open Project</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="resources" class="section">
+            <header class="section-header">
+                <h2>Downloadable Files</h2>
+            </header>
+            <div class="resource-list">
+                <div class="resource-item">
+                    <i class="ph ph-file-pdf"></i>
+                    <div class="res-details">
+                        <span class="res-name">Syllabus_2024.pdf</span>
+                        <span class="res-meta">PDF • 1.2 MB</span>
+                    </div>
+                    <a href="#" class="btn-download">Download</a>
+                </div>
+                <div class="resource-item">
+                    <i class="ph ph-file-ppt"></i>
+                    <div class="res-details">
+                        <span class="res-name">Lecture_Slides_Final.pptx</span>
+                        <span class="res-meta">PPTX • 5.5 MB</span>
+                    </div>
+                    <a href="#" class="btn-download">Download</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="about-container">
+                <div class="about-text">
+                    <h2>About the Creator</h2>
+                    <p>I am a passionate educator focused on bridging the gap between traditional curriculum and digital creativity.</p>
+                    <h3>The Purpose</h3>
+                    <p>This hub serves as a centralized repository for students to access materials anytime, anywhere.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

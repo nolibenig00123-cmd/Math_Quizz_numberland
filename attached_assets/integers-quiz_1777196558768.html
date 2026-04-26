@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integers Quiz - Number Land</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=MedievalSharp&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav id="main-nav">
+            <h1 class="site-title">Number Land</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#lessons">Lessons</a></li>
+                <li><a href="index.html#quiz">Quiz</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <a href="index.html#quiz" class="back-link">← Back to Quizzes</a>
+
+        <section class="quiz-container">
+            <h1>Integers Quiz</h1>
+            <p>Answer the 5 questions below and click "Submit" to see your score.</p>
+
+            <form id="integers-quiz-form" onsubmit="event.preventDefault(); gradeQuiz('integers-quiz-form', ['-8','-3','12','7','-12'], 'integers-result');">
+
+                <div class="question">
+                    <p class="q-text">1. What is (-3) + (-5)?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="-2"> -2</label>
+                        <label><input type="radio" name="q1" value="-8"> -8</label>
+                        <label><input type="radio" name="q1" value="2"> 2</label>
+                        <label><input type="radio" name="q1" value="8"> 8</label>
+                    </div>
+                    <div class="feedback" id="q1-fb"></div>
+                </div>
+
+                <div class="question">
+                    <p class="q-text">2. What is (-7) + 4?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="-3"> -3</label>
+                        <label><input type="radio" name="q2" value="3"> 3</label>
+                        <label><input type="radio" name="q2" value="-11"> -11</label>
+                        <label><input type="radio" name="q2" value="11"> 11</label>
+                    </div>
+                    <div class="feedback" id="q2-fb"></div>
+                </div>
+
+                <div class="question">
+                    <p class="q-text">3. What is (-4) × (-3)?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="-12"> -12</label>
+                        <label><input type="radio" name="q3" value="12"> 12</label>
+                        <label><input type="radio" name="q3" value="-7"> -7</label>
+                        <label><input type="radio" name="q3" value="7"> 7</label>
+                    </div>
+                    <div class="feedback" id="q3-fb"></div>
+                </div>
+
+                <div class="question">
+                    <p class="q-text">4. What is 5 - (-2)?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="3"> 3</label>
+                        <label><input type="radio" name="q4" value="-3"> -3</label>
+                        <label><input type="radio" name="q4" value="7"> 7</label>
+                        <label><input type="radio" name="q4" value="-7"> -7</label>
+                    </div>
+                    <div class="feedback" id="q4-fb"></div>
+                </div>
+
+                <div class="question">
+                    <p class="q-text">5. What is 6 × (-2)?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="12"> 12</label>
+                        <label><input type="radio" name="q5" value="-12"> -12</label>
+                        <label><input type="radio" name="q5" value="-8"> -8</label>
+                        <label><input type="radio" name="q5" value="8"> 8</label>
+                    </div>
+                    <div class="feedback" id="q5-fb"></div>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Quiz</button>
+                <div id="integers-result" class="result"></div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <img src="batch-euler-logo.png" alt="Batch Euler 2028" class="footer-logo">
+        <div class="footer-creators">
+            <p class="creators-title">Created by</p>
+            <ul class="creators-list">
+                <li>Harrah May Amson</li>
+                <li>Joenila Alvia</li>
+                <li>Jean Myrrh Alongonan</li>
+                <li>Nicole Funa</li>
+                <li>Trisha Faith Parrondo</li>
+                <li>Noli Benig Jr.</li>
+            </ul>
+        </div>
+        <p>&copy; 2026 Number Land. All rights reserved.</p>
+    </footer>
+
+    <script src="quiz.js"></script>
+</body>
+</html>

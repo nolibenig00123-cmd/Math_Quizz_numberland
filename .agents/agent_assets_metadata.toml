@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "JM-Xi0WX1l4Ev3Khdn4Gy"
+uri = "file://artifacts/number-land/public/images/hero-banner.png"
+type = "image"
+title = "Sweeping magical quest landscape"
+
+[[generated]]
+id = "Z51qylCgPpOSYqdWbjfoz"
+uri = "file://artifacts/number-land/public/images/integers-city.png"
+type = "image"
+title = "Medieval fantasy city"
+
+[[generated]]
+id = "v7Ptr4bbqepjVN4wbXzXT"
+uri = "file://artifacts/number-land/public/images/fraction-village.png"
+type = "image"
+title = "Cozy medieval cottage village"
+
+[[generated]]
+id = "yt5KdRZbZzPBV1y1RFbVa"
+uri = "file://artifacts/number-land/public/images/decimal-kingdom.png"
+type = "image"
+title = "Golden fantasy castle"
