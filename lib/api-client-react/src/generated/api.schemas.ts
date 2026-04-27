@@ -8,3 +8,86 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface Group {
+  code: string;
+  name: string;
+  disabled: boolean;
+  createdAt: string;
+}
+
+export interface CreateGroupBody {
+  /**
+   * @minLength 1
+   * @maxLength 80
+   */
+  name: string;
+}
+
+export type CreatedGroup = Group & {
+  adminToken: string;
+};
+
+export interface UpdateGroupBody {
+  disabled?: boolean;
+  /**
+   * @minLength 1
+   * @maxLength 80
+   */
+  name?: string;
+}
+
+export interface JoinGroupBody {
+  /**
+   * @minLength 1
+   * @maxLength 80
+   */
+  name: string;
+}
+
+export interface StudentSession {
+  id: number;
+  name: string;
+  groupCode: string;
+  sessionToken: string;
+}
+
+export interface SubmitQuizResultBody {
+  sessionToken: string;
+  quizId: string;
+  /** @minimum 0 */
+  score: number;
+  /** @minimum 1 */
+  total: number;
+}
+
+export interface QuizResult {
+  id: number;
+  studentId: number;
+  quizId: string;
+  score: number;
+  total: number;
+  completedAt: string;
+}
+
+export interface StudentResultSummary {
+  id: number;
+  name: string;
+  joinedAt: string;
+  results: QuizResult[];
+  bestTotal: number;
+  attempts: number;
+}
+
+export interface DashboardStats {
+  studentCount: number;
+  attemptCount: number;
+  averagePercent: number;
+  highestPercent: number;
+}
+
+export interface Dashboard {
+  group: Group;
+  students: StudentResultSummary[];
+  stats: DashboardStats;
+}

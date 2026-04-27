@@ -14,3 +14,121 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Create a new class group with a random access code
+ */
+export const createGroupBodyNameMax = 80;
+
+export const CreateGroupBody = zod.object({
+  name: zod.string().min(1).max(createGroupBodyNameMax),
+});
+
+/**
+ * @summary Get public info about a group by access code
+ */
+export const GetGroupParams = zod.object({
+  code: zod.coerce.string(),
+});
+
+export const GetGroupResponse = zod.object({
+  code: zod.string(),
+  name: zod.string(),
+  disabled: zod.boolean(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Update a group (admin token required)
+ */
+export const UpdateGroupParams = zod.object({
+  code: zod.coerce.string(),
+});
+
+export const UpdateGroupHeader = zod.object({
+  "x-admin-token": zod.string(),
+});
+
+export const updateGroupBodyNameMax = 80;
+
+export const UpdateGroupBody = zod.object({
+  disabled: zod.boolean().optional(),
+  name: zod.string().min(1).max(updateGroupBodyNameMax).optional(),
+});
+
+export const UpdateGroupResponse = zod.object({
+  code: zod.string(),
+  name: zod.string(),
+  disabled: zod.boolean(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Join a group as a student
+ */
+export const JoinGroupParams = zod.object({
+  code: zod.coerce.string(),
+});
+
+export const joinGroupBodyNameMax = 80;
+
+export const JoinGroupBody = zod.object({
+  name: zod.string().min(1).max(joinGroupBodyNameMax),
+});
+
+/**
+ * @summary Get a group dashboard with all student scores (admin token required)
+ */
+export const GetDashboardParams = zod.object({
+  code: zod.coerce.string(),
+});
+
+export const GetDashboardHeader = zod.object({
+  "x-admin-token": zod.string(),
+});
+
+export const GetDashboardResponse = zod.object({
+  group: zod.object({
+    code: zod.string(),
+    name: zod.string(),
+    disabled: zod.boolean(),
+    createdAt: zod.coerce.date(),
+  }),
+  students: zod.array(
+    zod.object({
+      id: zod.number(),
+      name: zod.string(),
+      joinedAt: zod.coerce.date(),
+      results: zod.array(
+        zod.object({
+          id: zod.number(),
+          studentId: zod.number(),
+          quizId: zod.string(),
+          score: zod.number(),
+          total: zod.number(),
+          completedAt: zod.coerce.date(),
+        }),
+      ),
+      bestTotal: zod.number(),
+      attempts: zod.number(),
+    }),
+  ),
+  stats: zod.object({
+    studentCount: zod.number(),
+    attemptCount: zod.number(),
+    averagePercent: zod.number(),
+    highestPercent: zod.number(),
+  }),
+});
+
+/**
+ * @summary Submit a quiz score for a student session
+ */
+export const submitQuizResultBodyScoreMin = 0;
+
+export const SubmitQuizResultBody = zod.object({
+  sessionToken: zod.string(),
+  quizId: zod.string(),
+  score: zod.number().min(submitQuizResultBodyScoreMin),
+  total: zod.number().min(1),
+});

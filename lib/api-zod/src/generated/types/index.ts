@@ -6,4 +6,15 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./createdGroup";
+export * from "./createGroupBody";
+export * from "./dashboard";
+export * from "./dashboardStats";
+export * from "./group";
 export * from "./healthStatus";
+export * from "./joinGroupBody";
+export * from "./quizResult";
+export * from "./studentResultSummary";
+export * from "./studentSession";
+export * from "./submitQuizResultBody";
+export * from "./updateGroupBody";

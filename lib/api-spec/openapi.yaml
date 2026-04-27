@@ -10,6 +10,13 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: groups
+    description: Class group access codes
+  - name: students
+    description: Student enrollment and sessions
+  - name: results
+    description: Quiz score submissions and dashboards
+
 paths:
   /healthz:
     get:
@@ -24,6 +31,157 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /groups:
+    post:
+      operationId: createGroup
+      tags: [groups]
+      summary: Create a new class group with a random access code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateGroupBody"
+      responses:
+        "201":
+          description: Group created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreatedGroup"
+
+  /groups/{code}:
+    get:
+      operationId: getGroup
+      tags: [groups]
+      summary: Get public info about a group by access code
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Group info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Group"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateGroup
+      tags: [groups]
+      summary: Update a group (admin token required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: x-admin-token
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateGroupBody"
+      responses:
+        "200":
+          description: Group updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Group"
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+
+  /groups/{code}/students:
+    post:
+      operationId: joinGroup
+      tags: [students]
+      summary: Join a group as a student
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JoinGroupBody"
+      responses:
+        "201":
+          description: Joined
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentSession"
+        "404":
+          description: Group not found
+        "403":
+          description: Group disabled
+
+  /groups/{code}/dashboard:
+    get:
+      operationId: getDashboard
+      tags: [results]
+      summary: Get a group dashboard with all student scores (admin token required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: x-admin-token
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Dashboard
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dashboard"
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+
+  /quiz-results:
+    post:
+      operationId: submitQuizResult
+      tags: [results]
+      summary: Submit a quiz score for a student session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitQuizResultBody"
+      responses:
+        "201":
+          description: Recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuizResult"
+        "401":
+          description: Invalid session
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +192,145 @@ components:
       required:
         - status
 
+    Group:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        disabled:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+      required: [code, name, disabled, createdAt]
+
+    CreateGroupBody:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+      required: [name]
+
+    CreatedGroup:
+      allOf:
+        - $ref: "#/components/schemas/Group"
+        - type: object
+          properties:
+            adminToken:
+              type: string
+          required: [adminToken]
+
+    UpdateGroupBody:
+      type: object
+      properties:
+        disabled:
+          type: boolean
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+
+    JoinGroupBody:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+      required: [name]
+
+    StudentSession:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        groupCode:
+          type: string
+        sessionToken:
+          type: string
+      required: [id, name, groupCode, sessionToken]
+
+    SubmitQuizResultBody:
+      type: object
+      properties:
+        sessionToken:
+          type: string
+        quizId:
+          type: string
+        score:
+          type: integer
+          minimum: 0
+        total:
+          type: integer
+          minimum: 1
+      required: [sessionToken, quizId, score, total]
+
+    QuizResult:
+      type: object
+      properties:
+        id:
+          type: integer
+        studentId:
+          type: integer
+        quizId:
+          type: string
+        score:
+          type: integer
+        total:
+          type: integer
+        completedAt:
+          type: string
+          format: date-time
+      required: [id, studentId, quizId, score, total, completedAt]
+
+    StudentResultSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        joinedAt:
+          type: string
+          format: date-time
+        results:
+          type: array
+          items:
+            $ref: "#/components/schemas/QuizResult"
+        bestTotal:
+          type: integer
+        attempts:
+          type: integer
+      required: [id, name, joinedAt, results, bestTotal, attempts]
+
+    DashboardStats:
+      type: object
+      properties:
+        studentCount:
+          type: integer
+        attemptCount:
+          type: integer
+        averagePercent:
+          type: number
+        highestPercent:
+          type: number
+      required: [studentCount, attemptCount, averagePercent, highestPercent]
+
+    Dashboard:
+      type: object
+      properties:
+        group:
+          $ref: "#/components/schemas/Group"
+        students:
+          type: array
+          items:
+            $ref: "#/components/schemas/StudentResultSummary"
+        stats:
+          $ref: "#/components/schemas/DashboardStats"
+      required: [group, students, stats]

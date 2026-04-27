@@ -2,13 +2,15 @@ import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import batchEulerLogo from "@assets/batch-euler-logo_1777197006475.png";
 import { useGameState } from "@/lib/game-state";
-import { Flame, Compass } from "lucide-react";
+import { useStudentSession } from "@/lib/student-session";
+import { Flame, Compass, GraduationCap, LogOut } from "lucide-react";
 import divider from "@/assets/ornamental-divider.png";
 import { MusicPlayer } from "@/components/music-player";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const { gameState } = useGameState();
+  const { session, signOut } = useStudentSession();
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background text-foreground selection:bg-primary selection:text-white">
@@ -43,7 +45,40 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 Quizzes
                 {location.startsWith("/quizzes") && <span className="absolute -bottom-[21px] md:-bottom-[29px] left-0 right-0 h-1 bg-[#ffca28] shadow-[0_-2px_10px_rgba(255,202,40,0.5)]"></span>}
               </Link>
+              {!session && (
+                <Link
+                  href="/join"
+                  className={cn(
+                    "transition-all duration-300 py-2 relative hover:text-[#ffca28]",
+                    location === "/join" ? "text-[#ffca28]" : "text-white/80"
+                  )}
+                  data-testid="link-join"
+                >
+                  Join Class
+                  {location === "/join" && <span className="absolute -bottom-[21px] md:-bottom-[29px] left-0 right-0 h-1 bg-[#ffca28] shadow-[0_-2px_10px_rgba(255,202,40,0.5)]"></span>}
+                </Link>
+              )}
             </nav>
+
+            {session && (
+              <div
+                className="hidden md:flex items-center gap-2 bg-black/20 pl-3 pr-1 py-1 rounded-full border border-white/10 shadow-inner"
+                title={`Signed in as ${session.name} in class ${session.groupCode}`}
+                data-testid="badge-student-session"
+              >
+                <GraduationCap className="w-4 h-4 text-[#ffca28]" />
+                <span className="text-xs font-bold text-white/90 font-serif max-w-[10rem] truncate">{session.name}</span>
+                <span className="text-[10px] font-mono text-white/60">{session.groupCode}</span>
+                <button
+                  onClick={signOut}
+                  title="Leave class"
+                  className="ml-1 w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+                  data-testid="button-sign-out"
+                >
+                  <LogOut className="w-3 h-3 text-white/80" />
+                </button>
+              </div>
+            )}
 
             {gameState.streak > 0 && (
               <div className="flex items-center gap-1.5 bg-black/20 px-3 py-1 rounded-full border border-white/10 shadow-inner" title={`${gameState.streak} Day Streak`}>

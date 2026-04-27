@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { useGameState } from "@/lib/game-state";
+import { submitQuizResult } from "@/lib/student-session";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -40,6 +41,7 @@ export default function FractionsQuiz() {
     setScore(currentScore);
     setIsSubmitted(true);
     markQuizCompleted("fractions", currentScore, QUESTIONS.length);
+    void submitQuizResult({ quizId: "fractions", score: currentScore, total: QUESTIONS.length });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

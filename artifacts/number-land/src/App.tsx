@@ -13,6 +13,9 @@ import QuizzesHub from "@/pages/quizzes";
 import IntegersQuiz from "@/pages/quizzes/integers";
 import FractionsQuiz from "@/pages/quizzes/fractions";
 import DecimalsQuiz from "@/pages/quizzes/decimals";
+import JoinPage from "@/pages/join";
+import AdminHome from "@/pages/admin";
+import AdminGroupPage from "@/pages/admin/group";
 
 const queryClient = new QueryClient();
 
@@ -30,7 +33,11 @@ function Router() {
         <Route path="/quizzes/integers" component={IntegersQuiz} />
         <Route path="/quizzes/fractions" component={FractionsQuiz} />
         <Route path="/quizzes/decimals" component={DecimalsQuiz} />
-        
+
+        <Route path="/join" component={JoinPage} />
+        <Route path="/admin" component={AdminHome} />
+        <Route path="/admin/groups/:code" component={AdminGroupPage} />
+
         <Route component={NotFound} />
       </Switch>
     </Layout>
