@@ -8,39 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Check, X, Sparkles, Shield, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const QUESTIONS = [
-  {
-    id: "q1",
-    text: "What is 2/5 + 1/5?",
-    options: ["3/10", "3/5", "2/10", "1/5"],
-    correct: "3/5"
-  },
-  {
-    id: "q2",
-    text: "What is 1/2 + 1/3?",
-    options: ["2/5", "5/6", "1/6", "2/6"],
-    correct: "5/6"
-  },
-  {
-    id: "q3",
-    text: "What is 2/3 × 4/5?",
-    options: ["6/8", "8/15", "2/15", "4/15"],
-    correct: "8/15"
-  },
-  {
-    id: "q4",
-    text: "What is 3/4 ÷ 2/5?",
-    options: ["6/20", "15/8", "8/15", "3/10"],
-    correct: "15/8"
-  },
-  {
-    id: "q5",
-    text: "Which fraction is equivalent to 3/9?",
-    options: ["1/3", "2/3", "3/6", "1/9"],
-    correct: "1/3"
-  }
-];
+import { FRACTIONS_QUESTIONS as QUESTIONS } from "@/lib/quiz-data";
 
 export default function FractionsQuiz() {
   const { markQuizCompleted } = useGameState();
@@ -107,7 +75,7 @@ export default function FractionsQuiz() {
         <div className="text-center mb-12 animate-in slide-in-from-bottom-4">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-4">Face the Trial</h1>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-            Answer these 5 challenges to prove your worth to the heroes of Fraction Village.
+            Answer all {QUESTIONS.length} challenges to prove your worth to the heroes of Fraction Village.
           </p>
         </div>
       )}

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 
 export type QuizScore = {
   score: number;
+  total: number;
   perfect: boolean;
 };
 
@@ -84,7 +85,7 @@ export function useGameState() {
         ...prev,
         quizzesCompleted: {
           ...prev.quizzesCompleted,
-          [quizId]: { score, perfect: score === total }
+          [quizId]: { score, total, perfect: score === total }
         }
       };
       const ach = checkAchievements(next);

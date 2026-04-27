@@ -8,39 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Check, X, Sparkles, Shield, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const QUESTIONS = [
-  {
-    id: "q1",
-    text: "What is 4.50 + 1.25?",
-    options: ["5.55", "5.75", "6.75", "5.25"],
-    correct: "5.75"
-  },
-  {
-    id: "q2",
-    text: "What is 0.4 × 0.3?",
-    options: ["1.2", "0.12", "0.012", "12"],
-    correct: "0.12"
-  },
-  {
-    id: "q3",
-    text: "What is 7.5 ÷ 0.5?",
-    options: ["1.5", "3.75", "15", "150"],
-    correct: "15"
-  },
-  {
-    id: "q4",
-    text: "In the number 3.25, what is the place value of the '5'?",
-    options: ["tenths", "hundredths", "thousandths", "ones"],
-    correct: "hundredths"
-  },
-  {
-    id: "q5",
-    text: "Which decimal equals 3 + 2/10 + 5/100?",
-    options: ["3.025", "3.25", "3.205", "3.52"],
-    correct: "3.25"
-  }
-];
+import { DECIMALS_QUESTIONS as QUESTIONS } from "@/lib/quiz-data";
 
 export default function DecimalsQuiz() {
   const { markQuizCompleted } = useGameState();
@@ -107,7 +75,7 @@ export default function DecimalsQuiz() {
         <div className="text-center mb-12 animate-in slide-in-from-bottom-4">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-4">Face the Trial</h1>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-            Answer these 5 challenges to prove your worth to the heroes of Decimal Kingdom.
+            Answer all {QUESTIONS.length} challenges to prove your worth to the heroes of Decimal Kingdom.
           </p>
         </div>
       )}

@@ -127,7 +127,7 @@ export default function QuizzesHub() {
                       )}>
                         {isPerfect ? <Trophy className="w-4 h-4 mr-2" /> : <Medal className="w-4 h-4 mr-2" />}
                         {isPerfect ? "Champion" : "Completed"}
-                        <span className="ml-3 font-bold bg-white/50 px-2 py-0.5 rounded text-xs">{result.score}/5</span>
+                        <span className="ml-3 font-bold bg-white/50 px-2 py-0.5 rounded text-xs">{result.score}/{result.total ?? 5}</span>
                       </Badge>
                     )}
                   </div>

@@ -8,39 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Check, X, Sparkles, Shield, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const QUESTIONS = [
-  {
-    id: "q1",
-    text: "What is (-3) + (-5)?",
-    options: ["-2", "-8", "2", "8"],
-    correct: "-8"
-  },
-  {
-    id: "q2",
-    text: "What is (-7) + 4?",
-    options: ["-3", "3", "-11", "11"],
-    correct: "-3"
-  },
-  {
-    id: "q3",
-    text: "What is (-4) × (-3)?",
-    options: ["-12", "12", "-7", "7"],
-    correct: "12"
-  },
-  {
-    id: "q4",
-    text: "What is 5 - (-2)?",
-    options: ["3", "-3", "7", "-7"],
-    correct: "7"
-  },
-  {
-    id: "q5",
-    text: "What is 6 × (-2)?",
-    options: ["12", "-12", "-8", "8"],
-    correct: "-12"
-  }
-];
+import { INTEGERS_QUESTIONS as QUESTIONS } from "@/lib/quiz-data";
 
 export default function IntegersQuiz() {
   const { markQuizCompleted } = useGameState();
@@ -107,7 +75,7 @@ export default function IntegersQuiz() {
         <div className="text-center mb-12 animate-in slide-in-from-bottom-4">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-4">Face the Trial</h1>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-            Answer these 5 challenges to prove your worth to the heroes of Integers City.
+            Answer all {QUESTIONS.length} challenges to prove your worth to the heroes of Integers City.
           </p>
         </div>
       )}
